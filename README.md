@@ -1,1 +1,1 @@
-The Official Webzine of Maka and Phlow's 10-track collaborative project, Hard Shell Soft Softcenter
+An interactive digital zine for Phlow & Maka’s 10-track collaborative project, Hard Shell, Soft Center. Explore the release through a page-flip reader featuring artist profiles, track notes, lyrics, video stills, and testimonials.
