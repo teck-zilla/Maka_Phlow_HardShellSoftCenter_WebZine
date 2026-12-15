@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Digital Zine / Flipbook</title>
+  <style>
+    body {
+      margin: 0;
+      background: #141417;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      font-family: sans-serif;
+      color: #fff;
+      overflow: hidden;
+    }
+    #book {
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
+    }
+    .page {
+      background: #fff;
+      overflow: hidden;
+    }
+    .page img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      user-select: none;
+    }
+    .controls {
+      margin-top: 20px;
+      display: flex;
+      gap: 16px;
+      align-items: center;
+    }
+    button {
+      background: #2a2a32;
+      color: #fff;
+      border: 1px solid #444;
+      padding: 8px 16px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    button:hover { background: #3a3a45; }
+  </style>
+</head>
+<body>
+
+  <!-- Magazine Container -->
+  <div id="book">
+    <!-- Add data-density="hard" on the first and last pages for a stiff cover -->
+    <div class="page" data-density="hard"><img src="pages/01_Front Cover 1.png" alt="Cover" /></div>
+    <div class="page"><img src="pages/02_Front Cover 2.png" alt="Page 2" /></div>
+    <div class="page"><img src="pages/03_Content List Page.png" alt="Page 3" /></div>
+    <div class="page"><img src="pages/04_Press Release.png" alt="Page 4" /></div>
+    <div class="page"><img src="pages/05_Profile Page (2).png" alt="Page 5" /></div>
+    <div class="page"><img src="pages/06_Track List.png" alt="Page 6" /></div>
+    <div class="page"><img src="pages/07_Lose My Mind Lyrics.png" alt="Page 7" /></div>
+    <div class="page"><img src="pages/08_No One Lyrics.png" alt="Page 8" /></div>
+    <div class="page"><img src="pages/09_Dive In Lyrics.png" alt="Page 9" /></div>
+    <div class="page"><img src="pages/10_If Lyrics.png" alt="Page 10" /></div>
+    <div class="page"><img src="pages/11_Insomnia Lyrics.png" alt="Page 11" /></div>
+    <div class="page"><img src="pages/12_INFDFY Lyrics.png" alt="Page 12" /></div>
+    <div class="page"><img src="pages/13_Love Is Not Enough Lyrics.png" alt="Page 13" /></div>
+    <div class="page"><img src="pages/14_Mean It.png" alt="Page 14" /></div>
+    <div class="page"><img src="pages/15_Lullabye Lyrics.png" alt="Page 15" /></div>
+    <div class="page"><img src="pages/16_On My Way Lyrics.png" alt="Page 16" /></div>
+    <div class="page"><img src="pages/17_Track Breakdown.png" alt="Page 17" /></div>
+    <div class="page"><img src="pages/18_Tracklist 1.png" alt="Page 18" /></div>
+    <div class="page"><img src="pages/19_Track Breakdown 2.png" alt="Page 19" /></div>
+    <div class="page"><img src="pages/20_Track Breakdown 3.png" alt="Page 20" /></div>
+    <div class="page"><img src="pages/21_Track Breakdown 4.png" alt="Page 21" /></div>
+    <div class="page"><img src="pages/22_short overview.png" alt="Page 22" /></div>
+    <div class="page"><img src="pages/23_Video still.png" alt="Page 23" /></div>
+    <div class="page"><img src="pages/24_Video stills 2.png" alt="Page 24" /></div>
+    <div class="page"><img src="pages/25_testimonials.png" alt="Page 25" /></div>
+    <div class="page"><img src="pages/26_Testimonials.png" alt="Page 26" /></div>
+    <div class="page"><img src="pages/27_end.png" alt="Page 27" /></div>
+
+
+     
+
+    <div class="page" data-density="hard"><img src="pages/28_backcover.png" alt="Back Cover" /></div>
+  </div>
+
+  <!-- Navigation Controls -->
+  <div class="controls">
+    <button id="prevBtn">← Prev</button>
+    <span id="pageIndicator">Page 1 of 5</span>
+    <button id="nextBtn">Next →</button>
+  </div>
+
+  <!-- StPageFlip CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/page-flip@2.0.7/dist/js/page-flip.browser.min.js"></script>
+  <script>
+    const bookEl = document.getElementById('book');
+    const pageIndicator = document.getElementById('pageIndicator');
+
+    const pageFlip = new St.PageFlip(bookEl, {
+      width: 450,          // Width of a single page
+      height: 600,         // Height of a single page
+      size: "stretch",
+      minWidth: 300,
+      maxWidth: 600,
+      minHeight: 400,
+      maxHeight: 800,
+      showCover: true,     // Displays Page 1 alone as a front cover
+      mobileScrollSupport: false
+    });
+
+    pageFlip.loadFromHTML(document.querySelectorAll('.page'));
+
+    document.getElementById('prevBtn').addEventListener('click', () => pageFlip.flipPrev());
+    document.getElementById('nextBtn').addEventListener('click', () => pageFlip.flipNext());
+
+    pageFlip.on('flip', (e) => {
+      pageIndicator.textContent = `Page ${e.data + 1} of ${pageFlip.getPageCount()}`;
+    });
+  </script>
+</body>
+</html>
